@@ -20,7 +20,11 @@ SkillGroup.displayName = 'SkillGroup';
 
 export const Skill: FC<{skill: SkillType}> = memo(({skill}) => {
   const {name, level, max = 10} = skill;
-  const percentage = useMemo(() => Math.round((level / max) * 100), [level, max]);
+  const percentage = useMemo(() => (level === undefined ? 0 : Math.round((level / max) * 100)), [level, max]);
+
+  if (level === undefined) {
+    return <span className="ml-2 text-sm font-medium">{name}</span>;
+  }
 
   return (
     <div className="flex flex-col">

@@ -77,6 +77,7 @@ function formatAboutMeList(str: string) {
 
 function formatRawSkill(str: string){
  const [name, levelStr] = str.split(": ");
+ if (levelStr === undefined) return {name};
  const level = Number(levelStr.replace("/10", ""));
  return {name, level}
 }
@@ -237,7 +238,7 @@ export async function getReadmeAndProfileData(username: string) {
 
   const {about, aboutContactItems, blogHref} = await createAboutData(raw, user.id);
   const skills: SkillGroup[] = createSkillsData(raw);
-  const heroData = await createHeroData(username, user.name, user.bio, blogHref);
+  const heroData = await createHeroData(username, user.name, user.bio ?? about.descParagraphs[0] ?? "", blogHref);
   const {socialLinks, socialContactItems} = await createSocialLinks(username);
 
   const contactSection : ContactSection = {
