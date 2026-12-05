@@ -1,0 +1,68 @@
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.testimonials__card {
+  margin: 0;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 28px;
+  text-align: left;
+  position: relative;
+  box-shadow: var(--glow);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out, border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.testimonials__card:hover {
+  transform: perspective(900px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(109, 94, 252, 0.14), transparent 70%),
+    var(--glass-hover);
+  border-color: rgba(125, 211, 252, 0.3);
+  box-shadow: var(--glow-hover);
+}
+
+.testimonials__badge {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  font-size: 1.2rem;
+  color: var(--accent-2);
+  opacity: 0.6;
+}
+
+.testimonials__card blockquote {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.testimonials__card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 20px;
+}
+
+.testimonials__name {
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 0.95rem;
+}
+
+.testimonials__title {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.testimonials__relationship {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-dim);
+  margin-top: 6px;
+}

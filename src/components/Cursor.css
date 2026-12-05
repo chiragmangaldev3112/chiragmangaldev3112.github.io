@@ -1,0 +1,41 @@
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px rgba(125, 211, 252, 0.7);
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(125, 211, 252, 0.45);
+}
+
+.cursor-ring--active {
+  width: 56px;
+  height: 56px;
+  background: rgba(109, 94, 252, 0.14);
+  border-color: rgba(109, 94, 252, 0.55);
+}
+
+html.custom-cursor,
+html.custom-cursor a,
+html.custom-cursor button,
+html.custom-cursor [data-tilt],
+html.custom-cursor .stack__chip {
+  cursor: none;
+}

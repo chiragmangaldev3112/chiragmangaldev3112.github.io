@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chirag-mangal-portfolio.netlify.app/sitemap.xml

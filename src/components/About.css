@@ -1,0 +1,12 @@
+.about__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+}
+
+.about__body p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text);
+}
