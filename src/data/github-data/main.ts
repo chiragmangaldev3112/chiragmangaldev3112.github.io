@@ -1,5 +1,6 @@
 import {GithubData} from '../dataDef';
 import {getLinkedinData} from './archivedLinkedinData';
+import {featuredItems} from './featuredData';
 import {getPinnedRepos} from './pinnedRepoData';
 import {getReadmeAndProfileData} from './readmeData';
 
@@ -8,7 +9,8 @@ export async function getAllGithubData(username: string) {
   // in one place:
   const {about, contactSection, heroData, socialLinks, skills} = await getReadmeAndProfileData(username);
   const {education, experience, testimonialSection} = await getLinkedinData(username);
-  const portfolioItems = await getPinnedRepos(username);
+  const pinnedItems = await getPinnedRepos(username);
+  const portfolioItems = [...featuredItems, ...pinnedItems.filter(p => !featuredItems.some(f => f.title === p.title))];
   const githubData: GithubData = {
     about,
     contactSection,

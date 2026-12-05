@@ -98,16 +98,18 @@ const ItemOverlay: FC<{item: PortfolioItem}> = memo(({item: {githubUrl, siteUrl,
         <div className="flex h-full w-full flex-col gap-y-2 overflow-y-auto">
           <h2 className="text-center font-bold text-white opacity-100">{title}</h2>
           <p className="text-xs text-white opacity-100 sm:text-sm">{description}</p>
-          <a
-            className={classNames(
-              'flex gap-x-2 rounded-full border-2 bg-none py-2 px-4 text-sm font-medium text-white ring-offset-gray-700/80 hover:bg-gray-700/80 focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-base',
-            )}
-            href={githubUrl}
-            onClick={handleItemClick}
-            ref={linkRef}
-            target="_blank">
-            Github
-          </a>
+          {githubUrl ? (
+            <a
+              className={classNames(
+                'flex gap-x-2 rounded-full border-2 bg-none py-2 px-4 text-sm font-medium text-white ring-offset-gray-700/80 hover:bg-gray-700/80 focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-base',
+              )}
+              href={githubUrl}
+              onClick={handleItemClick}
+              ref={linkRef}
+              target="_blank">
+              Github
+            </a>
+          ) : null}
           {siteUrl ? (
             <a
               className={classNames(
