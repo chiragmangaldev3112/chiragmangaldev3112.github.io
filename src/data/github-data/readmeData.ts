@@ -3,7 +3,7 @@ import {Octokit} from "@octokit/rest";
 import {SectionId} from "../data";
 import {About, AboutItem, ContactItem, ContactSection, ContactType, Hero, HeroActionItem, Skill, SkillGroup,Social} from "../dataDef";
 
-const octokit = new Octokit();
+const octokit = new Octokit({auth: process.env.GITHUB_TOKEN});
 
 async function getRawFile(user: string, repo: string, path: string){
   const {data} = await octokit.rest.repos.getContent({

@@ -28,6 +28,7 @@ const nextConfig = {
   swcMinify: true,
   trailingSlash: false,
   images: {
+    unoptimized: true,
     domains: ['avatars.githubusercontent.com', 'raw.githubusercontent.com', 'octodex.github.com', 'www.triazz.com'],
   },
 };

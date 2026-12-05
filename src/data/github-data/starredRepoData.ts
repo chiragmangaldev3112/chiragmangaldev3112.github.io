@@ -2,7 +2,7 @@ import {Octokit} from '@octokit/rest';
 
 import {PortfolioItem} from '../dataDef';
 
-const octokit = new Octokit();
+const octokit = new Octokit({auth: process.env.GITHUB_TOKEN});
 
 async function requestStarredRepoData(username: string) {
   const {data} = await octokit.rest.activity.listReposStarredByUser({

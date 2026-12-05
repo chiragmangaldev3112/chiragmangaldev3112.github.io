@@ -2,7 +2,7 @@ import {Octokit} from "@octokit/rest";
 
 import {Testimonial, TestimonialSection, TimelineItem} from "../dataDef";
 
-const octokit = new Octokit();
+const octokit = new Octokit({auth: process.env.GITHUB_TOKEN});
 
 async function getLinkedinRawData(user: string, path: string) {
   const {data} = await octokit.rest.repos.getContent({
